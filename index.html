@@ -243,6 +243,33 @@ footer .fl{display:flex;gap:26px}
  footer .w{flex-direction:column;text-align:center}
 }
 .who i{display:grid;place-items:center;font:800 16px "Bricolage Grotesque",sans-serif;font-style:normal;color:var(--ink)}
+
+/* above the fold fit */
+.hero{padding:36px 0 56px}
+.proof1{margin-bottom:16px}
+.hero h1{font-size:clamp(40px,4vw,54px)}
+.hero .sub{font-size:18px;margin:16px 0 18px}
+.vps{gap:7px;margin-bottom:24px}
+.fud{margin-top:14px}
+.hp{height:470px}
+.mock{margin-bottom:40px}
+.toast{bottom:-34px}
+@media (max-height:720px) and (min-width:901px){
+ .hero{padding:22px 0 44px}
+ .hero h1{font-size:clamp(36px,3.5vw,46px)}
+ .hero .sub{font-size:16.5px;margin:12px 0 14px}
+ .vps{margin-bottom:18px}.vps li{font-size:15.5px}
+ .hp{height:400px}
+}
+@media (max-width:900px){
+ .hero{padding:22px 0 80px}
+ .hero .w>div:first-child{display:flex;flex-direction:column}
+ .proof1{align-self:flex-start;margin-bottom:14px}
+ .hero h1{font-size:38px}
+ .hero .sub{font-size:16px;margin:14px 0 18px}
+ .hero .btn{order:1}.hero .fud{order:2}.hero .vps{order:3;margin:24px 0 0}
+ .hp{height:400px}
+}
 </style>
 </head>
 <body>
