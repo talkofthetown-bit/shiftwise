@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shiftwise | Staff scheduling for cafes and restaurants</title>
+<meta name="description" content="Build next week's staff schedule in 10 minutes. Shift swaps, availability and labour costs in one app for cafes and restaurants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF5A1F;--or2:#E8470E;--cream:#FFF4E6;--cream2:#FBE9D2;--ink:#1F1A16;--mut:#6B5E52;--butter:#FFD36B;--mint:#CDEBD7;--line:#EADCC8;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.02em;margin:0}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:104px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;font:700 17px Figtree;padding:17px 30px;border-radius:14px;box-shadow:0 4px 0 var(--ink);border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.sm{padding:11px 20px;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.eyebrow{display:inline-block;font:700 13px Figtree;letter-spacing:.12em;text-transform:uppercase;color:var(--or2);margin-bottom:16px}
+.fud{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font:600 14px Figtree;color:var(--mut)}
+.fud span::before{content:"✓";color:var(--or);font-weight:800;margin-right:7px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+h2{font-size:52px;line-height:1.04;font-weight:800}
+.lead{font-size:19px;color:var(--mut);max-width:640px;margin:20px 0 0}
+.cta-row{margin-top:40px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,244,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px 'Bricolage Grotesque';letter-spacing:-.03em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--or);border:2px solid var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.links{display:flex;gap:32px;font-weight:600;font-size:15px;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.proof1{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px 7px 8px;font:600 14px Figtree;margin-bottom:26px}
+.proof1 .av{display:flex}.proof1 .av b{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:block}
+.proof1 .av b:first-child{margin-left:0}
+.stars{color:var(--or);letter-spacing:1px}
+.hero h1{font-size:60px;line-height:1;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--or);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--butter);z-index:-1;border-radius:4px}
+.hero .sub{font-size:20px;color:var(--mut);margin:24px 0 26px;max-width:540px}
+.vps{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:11px}
+.vps li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.vps li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1A16' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;border:1.5px solid var(--ink)}
+
+/* app mock */
+.mock{position:relative;margin-bottom:96px}
+.app{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.app .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1.5px solid var(--line)}
+.app .top b{font:800 17px 'Bricolage Grotesque'}
+.app .top span{font:600 13px Figtree;background:var(--cream);padding:6px 11px;border-radius:8px}
+.grid{display:grid;grid-template-columns:86px repeat(5,1fr);font-size:12.5px}
+.grid>div{border-bottom:1px solid #F3EADF;border-right:1px solid #F3EADF;padding:9px 6px;min-height:44px}
+.grid .h{font:700 12px Figtree;color:var(--mut);text-align:center;min-height:auto;background:#FFFBF5}
+.grid .n{font-weight:700;display:flex;align-items:center;gap:7px;padding-left:12px}
+.grid .n i{width:20px;height:20px;border-radius:50%;flex:none}
+.c{display:block;border-radius:7px;padding:5px 6px;font:700 11px Figtree;line-height:1.25}
+.c small{display:block;font-weight:500;opacity:.75}
+.c.o{background:#FFE2D5;color:#A3330A}.c.y{background:#FFF0C7;color:#7A5600}.c.g{background:#DDF2E4;color:#1E6B3B}.c.open{background:repeating-linear-gradient(45deg,#fff,#fff 5px,#FFF4E6 5px,#FFF4E6 10px);border:1.5px dashed var(--or);color:var(--or2)}
+.toast{position:absolute;left:-34px;bottom:-118px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;width:270px;box-shadow:6px 6px 0 var(--ink);display:flex;gap:12px;font-size:13.5px;line-height:1.4}
+.toast .ic{width:36px;height:36px;border-radius:10px;background:var(--mint);flex:none;display:grid;place-items:center;font-size:18px}
+.toast b{display:block}
+.toast .acts{display:flex;gap:6px;margin-top:9px}
+.toast .acts span{font:700 12px Figtree;padding:5px 11px;border-radius:7px;background:var(--or);color:#fff}
+.toast .acts span+span{background:var(--cream);color:var(--ink)}
+.cost{position:absolute;right:-26px;top:-28px;background:var(--butter);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink);font-size:13px;line-height:1.3;transform:rotate(3deg)}
+.cost b{display:block;font:800 22px 'Bricolage Grotesque'}
+
+/* logos */
+.logos{padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFBF5}
+.logos p{text-align:center;font:700 13px Figtree;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 24px}
+.lrow{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 52px;font:800 23px 'Bricolage Grotesque';color:#B3A493;letter-spacing:-.02em}
+.lrow span:nth-child(2){font-family:Figtree;font-weight:700;font-style:italic}
+.lrow span:nth-child(4){font-weight:600;letter-spacing:.08em;font-size:19px}
+
+/* pain */
+.pain{background:var(--ink);color:var(--cream)}
+.pain .w{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.pain h2{color:#fff}.pain .eyebrow{color:var(--butter)}
+.pain p{color:#D9CBB9;font-size:18px}
+.chat{background:#2B2520;border:1.5px solid #463C33;border-radius:22px;padding:22px;display:grid;gap:10px}
+.chat .hd{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;padding-bottom:12px;border-bottom:1px solid #463C33;margin-bottom:6px}
+.chat .hd i{width:34px;height:34px;border-radius:50%;background:#3E8E5A;display:grid;place-items:center;font-style:normal}
+.chat .hd small{display:block;font-weight:500;color:#9F9183;font-size:12px}
+.bub{background:#3A322B;border-radius:4px 14px 14px 14px;padding:10px 14px;max-width:85%;font-size:14.5px;color:#F1E6D8}
+.bub b{display:block;font-size:12px;color:var(--butter);margin-bottom:2px}
+.bub.me{background:#4A3A2E;justify-self:end;border-radius:14px 4px 14px 14px}
+.bub .t{float:right;font-size:11px;color:#9F9183;margin:6px 0 0 12px}
+.lost{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lost div{border:1.5px solid #463C33;border-radius:14px;padding:16px}
+.lost b{display:block;font:800 30px 'Bricolage Grotesque';color:var(--or)}
+.lost span{font-size:14px;color:#BFAF9C}
+
+/* testimonials */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;text-align:left}
+.tm{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.tm:nth-child(2){background:var(--butter)}
+.tm h3{font-size:22px;line-height:1.15;margin:12px 0 12px}
+.tm p{margin:0 0 22px;color:#4A4038;font-size:16px;flex:1}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35}
+.who i{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.who b{display:block;font-size:15px}
+
+/* value props */
+.vp{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:88px}
+.vp:first-of-type{margin-top:64px}
+.vp.flip .vis{order:2}
+.vp h3{font-size:40px;line-height:1.05;font-weight:800;margin-bottom:18px}
+.vp p{color:var(--mut);font-size:18px;margin:0 0 22px}
+.vp .mini{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.vp .mini span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px Figtree}
+.vis{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:26px;min-height:330px}
+.vis.o{background:#FFE7DC}.vis.y{background:#FFF1CC}.vis.g{background:#E1F3E7}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14.5px}
+.row b{font-weight:700}.row small{color:var(--mut);display:block;font-size:12.5px}
+.tag{font:700 12px Figtree;padding:5px 10px;border-radius:7px;white-space:nowrap}
+.tag.ok{background:#DDF2E4;color:#1E6B3B}.tag.or{background:var(--or);color:#fff}.tag.y{background:#FFF0C7;color:#7A5600}
+.vlabel{font:700 12px Figtree;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:150px;margin:10px 0 18px;padding:0 4px}
+.bars div{flex:1;background:#fff;border:1.5px solid var(--ink);border-radius:8px 8px 3px 3px;position:relative}
+.bars div.hi{background:var(--or)}
+.bars div span{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font:700 12px Figtree;color:var(--mut)}
+.budget{display:flex;justify-content:space-between;align-items:center;margin-top:34px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px}
+.budget b{font:800 26px 'Bricolage Grotesque'}
+
+/* stat */
+.stat{background:var(--or);color:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.stat .w{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.stat b{display:block;font:800 76px/1 'Bricolage Grotesque';letter-spacing:-.03em}
+.stat span{display:block;margin-top:10px;font-weight:600;font-size:17px;color:#FFE6D9}
+.stat{padding:72px 0}
+
+/* differentiators */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;text-align:left}
+.d{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px}
+.d .ic{width:46px;height:46px;border-radius:12px;background:var(--cream);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.d h3{font-size:21px;margin-bottom:8px}
+.d p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* steps */
+.how{background:#FFFBF5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;counter-reset:s;text-align:left}
+.step{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:30px}
+.step .n{width:50px;height:50px;border-radius:14px;background:var(--butter);border:2px solid var(--ink);display:grid;place-items:center;font:800 22px 'Bricolage Grotesque';margin-bottom:20px}
+.step:nth-child(2) .n{background:var(--mint)}.step:nth-child(3) .n{background:var(--or);color:#fff}
+.step h3{font-size:23px;margin-bottom:8px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+.step .time{display:inline-block;margin-top:16px;font:700 13px Figtree;color:var(--or2)}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:940px;margin:56px auto 0;border:2px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);text-align:left;background:#fff}
+.price .l{padding:40px}
+.price .r{padding:40px;background:var(--ink);color:var(--cream)}
+.amt{font:800 72px/1 'Bricolage Grotesque';letter-spacing:-.03em;margin:8px 0 6px}
+.amt small{font:600 18px Figtree;color:var(--mut);letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.price li{display:flex;gap:10px;font-weight:600;font-size:16px}
+.price li::before{content:"✓";color:var(--or);font-weight:800}
+.guar{display:flex;gap:16px;align-items:flex-start}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;background:var(--butter);color:var(--ink);border:2px dashed var(--ink);display:grid;place-items:center;text-align:center;font:800 13px/1.1 'Bricolage Grotesque'}
+.price .r h3{font-size:28px;color:#fff;margin-bottom:10px}
+.price .r p{color:#D9CBB9;margin:0}
+
+/* faq */
+.faq{max-width:820px;margin:48px auto 0;text-align:left}
+details{border-bottom:1.5px solid var(--line);padding:22px 4px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:700 19px Figtree}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 26px/1 'Bricolage Grotesque';color:var(--or);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mut)}
+
+/* final */
+.final{padding:0 0 104px}
+.final .box{background:var(--or);border:2px solid var(--ink);border-radius:30px;box-shadow:10px 10px 0 var(--ink);padding:80px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.final h2{color:#fff;font-size:58px;max-width:820px;margin:0 auto}
+.final p{font-size:20px;color:#FFE6D9;max-width:560px;margin:20px auto 34px}
+.final .btn{background:#fff;color:var(--ink)}
+.final .fud{justify-content:center;color:#FFE6D9}.final .fud span::before{color:#fff}
+footer{background:var(--ink);color:#BFAF9C;padding:48px 0;font-size:15px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer .fl{display:flex;gap:26px}
+
+@media (max-width:900px){
+ .w{padding:0 22px}
+ section{padding:72px 0}
+ .links{display:none}
+ nav .w{height:66px}.logo{font-size:21px}.logo i{width:30px;height:30px}
+ .hero{padding:44px 0 80px}
+ .hero .w,.pain .w,.vp{grid-template-columns:1fr;gap:44px}
+ .hero h1{font-size:44px}
+ .hero .sub{font-size:17px}
+ .btn{width:100%;justify-content:center}
+ .btn.sm{width:auto}
+ .vps li{font-size:16px}
+ .mock{margin:0 10px 0 16px}
+ .toast{left:-12px;bottom:-112px;width:250px}
+ .mock{margin-bottom:110px}
+ .btn{font-size:16px;padding:16px 20px;white-space:nowrap}
+ .cost{right:-10px;top:-30px}
+ .grid{grid-template-columns:70px repeat(5,1fr);font-size:11px}
+ .grid>div{padding:7px 3px}
+ .grid .n{padding-left:6px;gap:4px;font-size:11px}.grid .n i{width:14px;height:14px}
+ .c{font-size:9.5px;padding:4px}.c small{display:none}
+ h2{font-size:34px}
+ .lead{font-size:17px}
+ .lrow{gap:12px 28px;font-size:18px}
+ .lost{grid-template-columns:1fr}
+ .wall,.diff,.steps{grid-template-columns:1fr}
+ .vp{margin-top:64px}
+ .vp .vis,.vp.flip .vis{order:-1}
+ .vp h3{font-size:30px}
+ .vis{min-height:0;padding:20px}
+ .stat .w{grid-template-columns:1fr;gap:34px}
+ .stat b{font-size:60px}
+ .price{grid-template-columns:1fr;margin-left:6px;margin-right:6px}
+ .price .l,.price .r{padding:30px 24px}
+ .amt{font-size:58px}
+ summary{font-size:17px}
+ .final .box{padding:56px 22px}
+ .final h2{font-size:36px}
+ .final p{font-size:17px}
+ footer .w{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+ <a class="logo" href="#"><i>✦</i>Shiftwise</a>
+ <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <a class="btn sm" href="#pricing">Start free trial</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="w">
+ <div>
+  <div class="proof1"><span class="av"><b style="background:#FFB08F"></b><b style="background:#A9D8B8"></b><b style="background:#FFD36B"></b></span><span class="stars">★★★★★</span> Loved by 1,200+ cafes and restaurants</div>
+  <h1>Build next week's schedule in <em>10 minutes.</em> Get your Sunday back.</h1>
+  <p class="sub">No more WhatsApp chaos or spreadsheet nights. Shiftwise fills your rota from your team's availability, handles swaps for you and shows your labour cost before you hit publish.</p>
+  <ul class="vps">
+   <li>Schedules built in minutes, not hours</li>
+   <li>Shift swaps sorted without your phone buzzing</li>
+   <li>Labour costs you can see before they happen</li>
+  </ul>
+  <a class="btn" href="#pricing">Start your free 14-day trial →</a>
+  <div class="fud"><span>No card needed</span><span>Set up in 5 minutes</span><span>Cancel anytime</span></div>
+ </div>
+ <div class="mock">
+  <div class="cost">Labour this week<b>$2,140</b>3% under budget</div>
+  <div class="app">
+   <div class="top"><b>Week of 8 June</b></div>
+   <div class="grid">
+    <div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+    <div class="n"><i style="background:#FFB08F"></i>Sara</div><div><span class="c o">7–3<small>Open</small></span></div><div><span class="c o">7–3<small>Open</small></span></div><div></div><div><span class="c o">7–3<small>Open</small></span></div><div><span class="c y">3–11<small>Close</small></span></div>
+    <div class="n"><i style="background:#A9D8B8"></i>Ali</div><div><span class="c y">3–11<small>Close</small></span></div><div></div><div><span class="c y">3–11<small>Close</small></span></div><div><span class="c y">3–11<small>Close</small></span></div><div><span class="c g">11–7<small>Mid</small></span></div>
+    <div class="n"><i style="background:#FFD36B"></i>Hina</div><div><span class="c g">11–7<small>Mid</small></span></div><div><span class="c g">11–7<small>Mid</small></span></div><div><span class="c o">7–3<small>Open</small></span></div><div></div><div><span class="c o">7–3<small>Open</small></span></div>
+    <div class="n"><i style="background:#C9B8F0"></i>Omar</div><div></div><div><span class="c y">3–11<small>Close</small></span></div><div><span class="c g">11–7<small>Mid</small></span></div><div><span class="c g">11–7<small>Mid</small></span></div><div><span class="c open">Open<small>Auto-fill</small></span></div>
+   </div>
+  </div>
+  <div class="toast"><div class="ic">🔁</div><div><b>Ali wants to swap Friday</b>Hina can cover 11–7. No overtime.<div class="acts"><span>Approve</span><span>Decline</span></div></div></div>
+ </div>
+</div></header>
+
+<!-- SOCIAL PROOF 2 -->
+<div class="logos"><div class="w">
+ <p>Trusted by 1,200+ cafes, bakeries and restaurants</p>
+ <div class="lrow"><span>Brew&amp;Co</span><span>Little Oven</span><span>Saffron House</span><span>NORTH BAKERY</span><span>Chai Wala</span><span>Grind</span></div>
+</div></div>
+
+<!-- PAIN / OLD WAY -->
+<section class="pain"><div class="w">
+ <div>
+  <span class="eyebrow">The old way</span>
+  <h2>Your schedule lives in a WhatsApp group, a spreadsheet and your head.</h2>
+  <p style="margin-top:22px">Every Sunday night you piece together next week's rota from old messages and half-remembered availability. Then Monday comes, someone's sick, two people want the same day off and you're texting your whole team at 6am trying to find cover.</p>
+  <p>It eats your evenings, it's how mistakes happen and it's quietly costing you money in overtime and over-staffed shifts.</p>
+  <div class="lost">
+   <div><b>5 hrs</b><span>lost every week to scheduling and swaps</span></div>
+   <div><b>1 in 4</b><span>shifts changed after the rota goes out</span></div>
+   <div><b>8%</b><span>of labour spend wasted on overstaffing</span></div>
+  </div>
+ </div>
+ <div class="chat">
+  <div class="hd"><i>👥</i><div>Staff Group 🔥<small>14 members</small></div></div>
+  <div class="bub"><b>Ali</b>bhai can someone take my friday close?? 🙏<span class="t">11:42 pm</span></div>
+  <div class="bub"><b>Hina</b>which friday</div>
+  <div class="bub"><b>Omar</b>wait who's opening tmrw</div>
+  <div class="bub"><b>Sara</b>I thought I was off Wednesday??<span class="t">11:58 pm</span></div>
+  <div class="bub me">Let me check the sheet and get back to everyone<span class="t">12:14 am</span></div>
+  <div class="bub"><b>Ali</b>??<span class="t">6:02 am</span></div>
+ </div>
+</div></section>
+
+<!-- SOCIAL PROOF / WALL OF LOVE -->
+<section class="center"><div class="w">
+ <span class="eyebrow">Wall of love</span>
+ <h2>Owners who got their evenings back</h2>
+ <div class="wall">
+  <div class="tm"><span class="stars">★★★★★</span><h3>"Scheduling went from 4 hours to 15 minutes."</h3><p>I used to do the rota every Sunday night. Now it's mostly built before I open the app. I just check it and hit publish.</p><div class="who"><i style="background:#FFB08F"></i><div><b>Maya Raza</b>Owner, Brew&amp;Co (3 locations)</div></div></div>
+  <div class="tm"><span class="stars" style="color:var(--ink)">★★★★★</span><h3>"I haven't sorted a swap myself in 2 months."</h3><p>The team swaps between themselves and I just tap approve. My phone finally stopped buzzing at midnight.</p><div class="who"><i style="background:#fff"></i><div><b>Daniel Brooks</b>Manager, Little Oven</div></div></div>
+  <div class="tm"><span class="stars">★★★★★</span><h3>"We cut labour costs by 11% in the first month."</h3><p>Seeing the cost of the week before publishing changed everything. We stopped overstaffing quiet Tuesdays without even trying.</p><div class="who"><i style="background:#A9D8B8"></i><div><b>Ayesha Khan</b>Co-founder, Saffron House</div></div></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Start your free 14-day trial →</a></div>
+</div></section>
+
+<!-- NEW WAY / VALUE PROPS -->
+<section id="features" style="padding-top:0"><div class="w">
+ <div class="center"><span class="eyebrow">The new way</span><h2>One app for the whole week. Zero chasing.</h2><p class="lead">Everything you used to juggle across chats, sheets and sticky notes, done for you in one place your whole team already has on their phone.</p></div>
+
+ <div class="vp">
+  <div class="vis o">
+   <p class="vlabel">Auto-fill · 22 shifts</p>
+   <div class="row"><div><b>Mon 7–3 · Open</b><small>Sara is available and has the fewest hours</small></div><span class="tag ok">Filled</span></div>
+   <div class="row"><div><b>Tue 3–11 · Close</b><small>Omar prefers closes</small></div><span class="tag ok">Filled</span></div>
+   <div class="row"><div><b>Fri 11–7 · Mid</b><small>Hina's on leave, Ali can cover</small></div><span class="tag ok">Filled</span></div>
+   <div class="row"><div><b>Sat 3–11 · Close</b><small>2 people available</small></div><span class="tag y">Pick one</span></div>
+   <div class="row" style="background:var(--or);color:#fff"><b>Publish to team</b><span class="tag" style="background:#fff;color:var(--ink)">Ready ✓</span></div>
+  </div>
+  <div>
+   <span class="eyebrow">Save 5 hours a week</span>
+   <h3>Your rota builds itself in 10 minutes.</h3>
+   <p>Your team adds their availability once. Shiftwise fills every shift fairly, based on who's free, who prefers what and who's close to overtime. You just review, tweak and publish.</p>
+   <div class="mini"><span>Availability in one place</span><span>Fair hours</span><span>Copy last week</span></div>
+   <a class="btn" href="#pricing">Build your first schedule free</a>
+  </div>
+ </div>
+
+ <div class="vp flip">
+  <div class="vis y">
+   <p class="vlabel">Swap requests</p>
+   <div class="row"><div><b>Ali → Hina</b><small>Fri 3–11 · no overtime</small></div><span class="tag or">Approve</span></div>
+   <div class="row"><div><b>Sara → Omar</b><small>Mon 7–3 · both trained on opening</small></div><span class="tag ok">Approved</span></div>
+   <div class="row"><div><b>Sick day · Hina</b><small>Wed 7–3 · 3 people notified</small></div><span class="tag y">Covered in 4 min</span></div>
+   <div class="row"><div><b>Time off · Omar</b><small>22 to 24 June</small></div><span class="tag ok">Approved</span></div>
+  </div>
+  <div>
+   <span class="eyebrow">No more 6am texts</span>
+   <h3>Swaps and sick days sort themselves out.</h3>
+   <p>When someone can't make it, Shiftwise only offers the shift to people who are free, trained for it and won't go into overtime. Your team handles it between themselves and you approve with one tap.</p>
+   <div class="mini"><span>One-tap approvals</span><span>Instant cover alerts</span><span>Time-off requests</span></div>
+   <a class="btn" href="#pricing">Try it free for 14 days</a>
+  </div>
+ </div>
+
+ <div class="vp">
+  <div class="vis g">
+   <p class="vlabel">Labour cost by day</p>
+   <div class="bars"><div style="height:62%"><span>Mon</span></div><div style="height:48%"><span>Tue</span></div><div style="height:55%"><span>Wed</span></div><div style="height:66%"><span>Thu</span></div><div class="hi" style="height:96%"><span>Fri</span></div><div class="hi" style="height:100%"><span>Sat</span></div><div style="height:70%"><span>Sun</span></div></div>
+   <div class="budget"><div><small style="color:var(--mut);font-weight:600">This week vs budget</small><br><b>$2,140</b> <span style="color:var(--mut)">/ $2,200</span></div><span class="tag ok">3% under</span></div>
+  </div>
+  <div>
+   <span class="eyebrow">Stop overspending</span>
+   <h3>See what the week costs before you publish it.</h3>
+   <p>Every shift you add updates your labour cost against your budget in real time. Overtime gets flagged before it happens, so quiet days stop being overstaffed and busy days stop being short.</p>
+   <div class="mini"><span>Live labour cost</span><span>Overtime alerts</span><span>Weekly reports</span></div>
+   <a class="btn" href="#pricing">See your labour cost free</a>
+  </div>
+ </div>
+</div></section>
+
+<!-- BIG STAT -->
+<div class="stat"><div class="w">
+ <div><b>5 hrs</b><span>saved on scheduling every week</span></div>
+ <div><b>11%</b><span>average drop in labour costs</span></div>
+ <div><b>4 min</b><span>average time to cover a sick day</span></div>
+</div></div>
+
+<!-- DIFFERENTIATORS -->
+<section class="center"><div class="w">
+ <span class="eyebrow">Why Shiftwise</span>
+ <h2>Built for busy floors, not office desks</h2>
+ <p class="lead">Most scheduling tools are made for big companies with HR teams. Shiftwise is made for owners who run the place and work the shifts too.</p>
+ <div class="diff">
+  <div class="d"><div class="ic">📱</div><h3>Your team will actually use it</h3><p>A simple app that works like the messaging apps they already know. No training needed.</p></div>
+  <div class="d"><div class="ic">⚡</div><h3>Set up before your next shift</h3><p>Import your team from a spreadsheet or add them in a few taps. Most owners are live in 5 minutes.</p></div>
+  <div class="d"><div class="ic">🧑‍🍳</div><h3>Knows who can do what</h3><p>Tag who's trained on the till, the oven or opening, so a shift never goes to the wrong person.</p></div>
+  <div class="d"><div class="ic">🏪</div><h3>Every location in one place</h3><p>Run 1 or 5 sites from one dashboard and share staff between them without double booking.</p></div>
+  <div class="d"><div class="ic">🌍</div><h3>Works in your language</h3><p>Available in English, Urdu, Arabic and Spanish, so nobody misses a shift because of a confusing app.</p></div>
+  <div class="d"><div class="ic">💬</div><h3>Real humans on support</h3><p>Message us and a real person replies within the hour, during your opening hours, not ours.</p></div>
+ </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="how center" id="how"><div class="w">
+ <span class="eyebrow">How it works</span>
+ <h2>Up and running in 3 easy steps</h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>Add your team</h3><p>Import from a spreadsheet or invite them by text. They add their availability from their phone.</p><span class="time">Takes 5 minutes</span></div>
+  <div class="step"><div class="n">2</div><h3>Auto-fill your week</h3><p>Shiftwise builds a fair schedule based on availability, skills and your budget. Tweak anything you like.</p><span class="time">Takes 10 minutes</span></div>
+  <div class="step"><div class="n">3</div><h3>Publish and relax</h3><p>Your team gets the schedule instantly. Swaps, sick days and time off get handled in the app.</p><span class="time">Takes 1 tap</span></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Start your free 14-day trial →</a></div>
+</div></section>
+
+<!-- PRICING + GUARANTEE -->
+<section class="center" id="pricing"><div class="w">
+ <span class="eyebrow">Simple pricing</span>
+ <h2>Less than one hour of overtime a month</h2>
+ <p class="lead">One price per location. Your whole team included, no matter how big it gets.</p>
+ <div class="price">
+  <div class="l">
+   <b style="font-size:18px">Shiftwise</b>
+   <div class="amt">$29<small> / location / month</small></div>
+   <span style="color:var(--mut)">Unlimited staff. Every feature included.</span>
+   <ul><li>Auto-fill schedules</li><li>Shift swaps and time off</li><li>Live labour costs and overtime alerts</li><li>Staff app for iPhone and Android</li><li>Human support within the hour</li></ul>
+   <a class="btn" href="#" style="margin-top:30px">Start your free 14-day trial →</a>
+   <div class="fud"><span>No card needed</span><span>Cancel anytime</span></div>
+  </div>
+  <div class="r">
+   <div class="guar"><div class="seal">SAVE<br>5 HRS<br>OR FREE</div><div><h3>The 5-hour promise</h3><p>If Shiftwise doesn't save you at least 5 hours in your first month, tell us and we'll refund every penny. No forms, no questions, no hard feelings.</p></div></div>
+   <div style="margin-top:34px;padding-top:26px;border-top:1px solid #463C33">
+    <p style="color:#fff;font-weight:700;margin-bottom:8px">Switching from another app?</p>
+    <p>We'll move your team, availability and next 4 weeks of shifts across for free. Most switches are done in a day.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0" class="center"><div class="w">
+ <span class="eyebrow">FAQ</span>
+ <h2>Questions owners ask us</h2>
+ <div class="faq">
+  <details open><summary>Will my staff actually use it?</summary><p>Yes. The staff app is as simple as a messaging app. They see their shifts, add availability and request swaps. Most teams are fully using it within their first week.</p></details>
+  <details><summary>What happens when my free trial ends?</summary><p>Nothing, unless you choose to continue. We don't ask for your card during the trial, so you'll never be charged by surprise.</p></details>
+  <details><summary>I have staff who work at two of my locations. Does that work?</summary><p>Yes. Share staff between locations and Shiftwise makes sure nobody's booked in two places at once or pushed into overtime.</p></details>
+  <details><summary>Can I still make changes after I publish?</summary><p>Of course. Edit any shift at any time and only the people affected get notified.</p></details>
+  <details><summary>Is my data safe?</summary><p>Your data is encrypted and backed up daily. You own it, and you can export everything whenever you like.</p></details>
+ </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<div class="final"><div class="w"><div class="box">
+ <h2>Your next schedule could take 10 minutes.</h2>
+ <p>Join 1,200+ cafes and restaurants that stopped losing their Sundays to spreadsheets.</p>
+ <a class="btn" href="#pricing">Start your free 14-day trial →</a>
+ <div class="fud"><span>No card needed</span><span>Set up in 5 minutes</span><span>5-hour promise</span></div>
+</div></div></div>
+
+<footer><div class="w">
+ <a class="logo" href="#"><i>✦</i>Shiftwise</a>
+ <div class="fl"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Contact</a></div>
+ <span>© 2026 Shiftwise</span>
+</div></footer>
+
+</body>
+</html>
